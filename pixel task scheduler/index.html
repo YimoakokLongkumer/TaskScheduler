@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Pixel Task Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Pixel Art Header -->
+        <header class="pixel-header">
+            <div class="pixel-title">
+                <h1>🎮 TASK QUEST</h1>
+                <div class="subtitle">Priority Queue Adventure</div>
+            </div>
+            <div class="pixel-stats">
+                <div class="stat-box">
+                    <div class="pixel-label">TASKS</div>
+                    <div id="taskCount" class="pixel-value">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="pixel-label">URGENT</div>
+                    <div id="urgentCount" class="pixel-value urgent">0</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-grid">
+            <!-- Left Panel: Task Creation -->
+            <div class="panel left-panel pixel-border">
+                <h2 class="panel-title">📝 NEW QUEST</h2>
+                
+                <div class="pixel-form">
+                    <div class="input-group">
+                        <label class="pixel-label">QUEST NAME</label>
+                        <input type="text" id="taskTitle" class="pixel-input" placeholder="Defeat the dragon...">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="pixel-label">DEADLINE</label>
+                        <input type="date" id="taskDeadline" class="pixel-input">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="pixel-label">PRIORITY</label>
+                        <div class="pixel-buttons">
+                            <button class="pixel-btn urgent-btn" data-priority="urgent">🚨 URGENT</button>
+                            <button class="pixel-btn high-btn" data-priority="high">🔥 HIGH</button>
+                            <button class="pixel-btn medium-btn" data-priority="medium">⚡ MEDIUM</button>
+                            <button class="pixel-btn low-btn" data-priority="low">🌱 LOW</button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="pixel-label">CATEGORY</label>
+                        <select id="taskCategory" class="pixel-select">
+                            <option value="work">💼 WORK</option>
+                            <option value="study">📚 STUDY</option>
+                            <option value="health">❤️ HEALTH</option>
+                            <option value="personal">🎮 PERSONAL</option>
+                        </select>
+                    </div>
+                    
+                    <button id="addTaskBtn" class="pixel-btn primary-btn">➕ ADD QUEST</button>
+                </div>
+                
+                <!-- Priority Legend -->
+                <div class="legend pixel-border">
+                    <h3>⚔️ PRIORITY LEGEND</h3>
+                    <div class="legend-item">
+                        <span class="legend-color urgent"></span>
+                        <span>🚨 URGENT (Do NOW!)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color high"></span>
+                        <span>🔥 HIGH (Do Soon)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color medium"></span>
+                        <span>⚡ MEDIUM (Normal)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color low"></span>
+                        <span>🌱 LOW (When Free)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Task Display -->
+            <div class="panel right-panel pixel-border">
+                <h2 class="panel-title">🎯 CURRENT QUESTS</h2>
+                
+                <!-- Most Urgent Task -->
+                <div class="urgent-section">
+                    <h3 class="section-title">🎖️ ACTIVE QUEST</h3>
+                    <div id="currentQuest" class="current-quest pixel-border">
+                        <div class="no-quest">🎮 No active quests! Add one to begin!</div>
+                    </div>
+                </div>
+                
+                <!-- Task Queue -->
+                <div class="queue-section">
+                    <h3 class="section-title">📜 QUEST QUEUE</h3>
+                    <div id="taskQueue" class="task-queue">
+                        <div class="no-quests">➕ Add quests to see them here!</div>
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button id="completeBtn" class="pixel-btn success-btn" disabled>✅ COMPLETE QUEST</button>
+                    <button id="clearAllBtn" class="pixel-btn danger-btn">🗑️ CLEAR ALL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="pixel-footer">
+            <div class="footer-text">
+                🎯 MIN-HEAP PRIORITY QUEUE | 🏗️ OOP DESIGN | 💾 AUTO-SAVE
+            </div>
+            <div class="game-hint">
+                💡 Tip: Most urgent quest automatically rises to the top!
+            </div>
+        </footer>
+    </div>
+
+    <!-- Pixel Art Decorations -->
+    <div class="pixel-decoration">
+        <div class="pixel-heart">❤️</div>
+        <div class="pixel-star">⭐</div>
+        <div class="pixel-coin">🪙</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
